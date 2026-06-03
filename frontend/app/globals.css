@@ -1,0 +1,41 @@
+/*
+ * Cascade layer order (low -> high priority):
+ *   theme/base  = Tailwind theme vars + preflight reset
+ *   mantine     = Mantine component styles (sits above preflight so the
+ *                 reset can't clobber Mantine components)
+ *   components/utilities = Tailwind, so utility classes win over Mantine
+ */
+@layer theme, base, mantine, components, utilities;
+
+@import "tailwindcss";
+@import "@mantine/core/styles.layer.css";
+
+/* Tailwind Typography — styles the `prose` classes used to render markdown. */
+@plugin "@tailwindcss/typography";
+
+/*
+ * Make `prose` follow Mantine's color scheme instead of its hard-coded grays.
+ * Tailwind's `dark:` variant doesn't sync with [data-mantine-color-scheme], so
+ * we drive Typography's `--tw-prose-*` vars off Mantine CSS vars (which already
+ * flip with the active scheme). Scoped to .markdown-content so it only affects
+ * rendered assistant markdown.
+ */
+@layer components {
+  .markdown-content.prose {
+    --tw-prose-body: var(--mantine-color-text);
+    --tw-prose-headings: var(--mantine-color-text);
+    --tw-prose-bold: var(--mantine-color-text);
+    --tw-prose-links: var(--mantine-color-anchor);
+    --tw-prose-quotes: var(--mantine-color-dimmed);
+    --tw-prose-quote-borders: var(--mantine-color-default-border);
+    --tw-prose-hr: var(--mantine-color-default-border);
+    --tw-prose-code: var(--mantine-color-text);
+    --tw-prose-pre-code: var(--mantine-color-text);
+    --tw-prose-pre-bg: var(--mantine-color-default-hover);
+    --tw-prose-th-borders: var(--mantine-color-default-border);
+    --tw-prose-td-borders: var(--mantine-color-default-border);
+    --tw-prose-bullets: var(--mantine-color-dimmed);
+    --tw-prose-counters: var(--mantine-color-dimmed);
+    --tw-prose-captions: var(--mantine-color-dimmed);
+  }
+}
